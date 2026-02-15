@@ -1,0 +1,1473 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Replacement Migration — UN Population Division</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Source+Sans+Pro:wght@300;400;600;700;900&family=Playfair+Display:wght@700;900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg-dark: #0a0c10;
+    --bg-section: #0f1118;
+    --accent-red: #e63946;
+    --accent-orange: #f4845f;
+    --accent-blue: #457b9d;
+    --accent-cyan: #a8dadc;
+    --accent-gold: #e9c46a;
+    --text-white: #f1faee;
+    --text-muted: #8a94a6;
+    --text-dim: #4a5568;
+    --gradient-fire: linear-gradient(135deg, #e63946, #f4845f);
+    --gradient-ice: linear-gradient(135deg, #457b9d, #a8dadc);
+    --gradient-gold: linear-gradient(135deg, #e9c46a, #f4845f);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--bg-dark);
+    color: var(--text-white);
+    font-family: 'Source Sans Pro', sans-serif;
+    overflow-x: hidden;
+    line-height: 1.6;
+  }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    position: relative;
+    padding: 60px 24px;
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 80% 60% at 50% 40%, rgba(230,57,70,0.12) 0%, transparent 70%),
+      radial-gradient(ellipse 50% 40% at 80% 70%, rgba(69,123,157,0.08) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(230,57,70,0.12);
+    border: 1px solid rgba(230,57,70,0.3);
+    padding: 8px 20px;
+    border-radius: 40px;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--accent-red);
+    margin-bottom: 40px;
+    animation: fadeDown 0.8s ease-out;
+  }
+  .hero-badge::before {
+    content: '';
+    width: 8px; height: 8px;
+    background: var(--accent-red);
+    border-radius: 50%;
+    animation: pulse 2s infinite;
+  }
+
+  @keyframes pulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.5; transform: scale(1.3); }
+  }
+
+  .hero h1 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(56px, 10vw, 120px);
+    line-height: 0.95;
+    letter-spacing: -1px;
+    max-width: 900px;
+    animation: fadeUp 1s ease-out 0.2s both;
+  }
+  .hero h1 .highlight {
+    background: var(--gradient-fire);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .hero-sub {
+    font-size: clamp(16px, 2vw, 22px);
+    font-weight: 300;
+    color: var(--text-muted);
+    max-width: 640px;
+    margin-top: 24px;
+    animation: fadeUp 1s ease-out 0.4s both;
+  }
+
+  .hero-source {
+    margin-top: 40px;
+    font-size: 12px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--text-dim);
+    animation: fadeUp 1s ease-out 0.6s both;
+  }
+  .hero-source strong { color: var(--accent-cyan); }
+
+  .scroll-hint {
+    position: absolute;
+    bottom: 40px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    color: var(--text-dim);
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    animation: fadeUp 1s ease-out 0.8s both;
+  }
+  .scroll-hint .arrow {
+    width: 20px; height: 30px;
+    border: 2px solid var(--text-dim);
+    border-radius: 12px;
+    position: relative;
+  }
+  .scroll-hint .arrow::after {
+    content: '';
+    position: absolute;
+    top: 6px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 3px; height: 8px;
+    background: var(--text-dim);
+    border-radius: 2px;
+    animation: scrollDown 1.5s infinite;
+  }
+  @keyframes scrollDown {
+    0% { opacity: 1; transform: translateX(-50%) translateY(0); }
+    100% { opacity: 0; transform: translateX(-50%) translateY(10px); }
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes fadeDown {
+    from { opacity: 0; transform: translateY(-20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ── SECTIONS ── */
+  .section {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 80px 24px;
+  }
+
+  .section-label {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--accent-red);
+    margin-bottom: 12px;
+  }
+
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(28px, 4vw, 44px);
+    font-weight: 900;
+    line-height: 1.15;
+    margin-bottom: 16px;
+  }
+
+  .section-desc {
+    color: var(--text-muted);
+    font-size: 17px;
+    font-weight: 300;
+    max-width: 600px;
+    margin-bottom: 48px;
+  }
+
+  /* ── STAT CARDS ── */
+  .stat-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 20px;
+    margin-bottom: 64px;
+  }
+
+  .stat-card {
+    background: var(--bg-section);
+    border: 1px solid rgba(255,255,255,0.05);
+    border-radius: 16px;
+    padding: 32px 28px;
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.3s, border-color 0.3s;
+  }
+  .stat-card:hover {
+    transform: translateY(-4px);
+    border-color: rgba(255,255,255,0.1);
+  }
+  .stat-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+  }
+  .stat-card.red::before { background: var(--gradient-fire); }
+  .stat-card.blue::before { background: var(--gradient-ice); }
+  .stat-card.gold::before { background: var(--gradient-gold); }
+
+  .stat-card .country {
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    margin-bottom: 8px;
+  }
+
+  .stat-card .number {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 52px;
+    line-height: 1;
+    margin-bottom: 6px;
+  }
+  .stat-card.red .number { color: var(--accent-red); }
+  .stat-card.blue .number { color: var(--accent-cyan); }
+  .stat-card.gold .number { color: var(--accent-gold); }
+
+  .stat-card .label {
+    font-size: 14px;
+    color: var(--text-muted);
+    font-weight: 400;
+  }
+
+  /* ── BAR CHART ── */
+  .bar-chart {
+    margin: 48px 0;
+  }
+
+  .bar-row {
+    display: grid;
+    grid-template-columns: 160px 1fr 80px;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 14px;
+  }
+
+  .bar-country {
+    font-size: 14px;
+    font-weight: 600;
+    text-align: right;
+    color: var(--text-white);
+  }
+
+  .bar-track {
+    height: 36px;
+    background: rgba(255,255,255,0.03);
+    border-radius: 6px;
+    overflow: hidden;
+    position: relative;
+  }
+
+  .bar-fill {
+    height: 100%;
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    padding-left: 12px;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    color: rgba(255,255,255,0.9);
+    position: relative;
+    transition: width 1.5s cubic-bezier(0.25, 1, 0.5, 1);
+  }
+
+  .bar-value {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 20px;
+    color: var(--text-muted);
+  }
+
+  /* ── SCENARIO TABLE ── */
+  .scenario-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 48px 0;
+    font-size: 14px;
+  }
+
+  .scenario-table thead th {
+    text-align: left;
+    padding: 16px 14px;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--text-dim);
+    border-bottom: 2px solid rgba(255,255,255,0.06);
+  }
+  .scenario-table thead th:first-child {
+    padding-left: 0;
+  }
+
+  .scenario-table tbody td {
+    padding: 14px 14px;
+    border-bottom: 1px solid rgba(255,255,255,0.04);
+    color: var(--text-muted);
+  }
+  .scenario-table tbody td:first-child {
+    padding-left: 0;
+    color: var(--text-white);
+    font-weight: 600;
+  }
+
+  .scenario-table .highlight-cell {
+    color: var(--accent-red);
+    font-weight: 700;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 20px;
+    letter-spacing: 0.5px;
+  }
+
+  /* ── CALLOUT ── */
+  .callout {
+    background: linear-gradient(135deg, rgba(230,57,70,0.08), rgba(244,132,95,0.05));
+    border: 1px solid rgba(230,57,70,0.2);
+    border-left: 4px solid var(--accent-red);
+    border-radius: 0 12px 12px 0;
+    padding: 32px 36px;
+    margin: 48px 0;
+  }
+
+  .callout .callout-number {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 64px;
+    line-height: 1;
+    background: var(--gradient-fire);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .callout p {
+    font-size: 17px;
+    color: var(--text-muted);
+    margin-top: 8px;
+    font-weight: 300;
+  }
+
+  /* ── PSR VIS ── */
+  .psr-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 24px;
+    margin: 48px 0;
+  }
+
+  .psr-card {
+    background: var(--bg-section);
+    border: 1px solid rgba(255,255,255,0.05);
+    border-radius: 16px;
+    padding: 28px;
+    text-align: center;
+  }
+
+  .psr-card .psr-country {
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    margin-bottom: 16px;
+  }
+
+  .psr-visual {
+    display: flex;
+    justify-content: center;
+    gap: 4px;
+    margin-bottom: 12px;
+    min-height: 40px;
+    flex-wrap: wrap;
+  }
+
+  .person-icon {
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    transition: background 0.3s;
+  }
+  .person-icon.active { background: var(--accent-cyan); }
+  .person-icon.inactive { background: rgba(255,255,255,0.08); }
+  .person-icon.elderly { background: var(--accent-red); }
+
+  .psr-values {
+    display: flex;
+    justify-content: center;
+    gap: 24px;
+    margin-top: 12px;
+  }
+
+  .psr-val {
+    text-align: center;
+  }
+  .psr-val .yr {
+    font-size: 11px;
+    color: var(--text-dim);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+  }
+  .psr-val .ratio {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 32px;
+  }
+  .psr-val .ratio.good { color: var(--accent-cyan); }
+  .psr-val .ratio.bad { color: var(--accent-red); }
+
+  .psr-arrow {
+    font-size: 24px;
+    color: var(--accent-red);
+    display: flex;
+    align-items: center;
+  }
+
+  /* ── TIMELINE ── */
+  .timeline {
+    position: relative;
+    padding: 32px 0;
+  }
+  .timeline::before {
+    content: '';
+    position: absolute;
+    left: 24px;
+    top: 0;
+    bottom: 0;
+    width: 2px;
+    background: linear-gradient(to bottom, var(--accent-red), var(--accent-blue), transparent);
+  }
+
+  .timeline-item {
+    position: relative;
+    padding-left: 64px;
+    margin-bottom: 40px;
+  }
+  .timeline-item::before {
+    content: '';
+    position: absolute;
+    left: 17px;
+    top: 6px;
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    background: var(--bg-dark);
+    border: 3px solid var(--accent-red);
+  }
+
+  .timeline-item .year {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 28px;
+    color: var(--accent-red);
+  }
+
+  .timeline-item .event {
+    font-size: 16px;
+    color: var(--text-muted);
+    font-weight: 300;
+    margin-top: 4px;
+  }
+
+  /* ── DIVIDER ── */
+  .divider {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 24px;
+  }
+  .divider hr {
+    border: none;
+    height: 1px;
+    background: linear-gradient(to right, transparent, rgba(255,255,255,0.08), transparent);
+  }
+
+  /* ── BOTTOM SECTION ── */
+  .big-quote {
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 100px 24px;
+    text-align: center;
+  }
+
+  .big-quote blockquote {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(24px, 4vw, 38px);
+    font-weight: 700;
+    line-height: 1.35;
+    color: var(--text-white);
+  }
+  .big-quote blockquote .em {
+    background: var(--gradient-fire);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .big-quote cite {
+    display: block;
+    margin-top: 24px;
+    font-size: 14px;
+    font-style: normal;
+    color: var(--text-dim);
+    letter-spacing: 1px;
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    text-align: center;
+    padding: 48px 24px;
+    border-top: 1px solid rgba(255,255,255,0.04);
+    font-size: 12px;
+    color: var(--text-dim);
+    letter-spacing: 0.5px;
+  }
+  footer a { color: var(--accent-cyan); text-decoration: none; }
+
+  /* ── 2026 REALITY CHECK ── */
+  .reality-header {
+    text-align: center;
+    padding: 120px 24px 60px;
+    position: relative;
+  }
+  .reality-header::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse 80% 50% at 50% 30%, rgba(233,196,106,0.08) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .reality-year {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(80px, 14vw, 160px);
+    line-height: 1;
+    background: var(--gradient-gold);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    opacity: 0.12;
+    position: absolute;
+    top: 40px;
+    left: 50%;
+    transform: translateX(-50%);
+    white-space: nowrap;
+    pointer-events: none;
+  }
+  .reality-header .section-label { position: relative; color: var(--accent-gold); }
+  .reality-header .section-title { position: relative; max-width: 700px; margin: 0 auto 16px; }
+  .reality-header .section-desc { position: relative; max-width: 640px; margin: 0 auto; }
+
+  .tracker-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 24px;
+    margin: 48px 0;
+  }
+  .tracker-card {
+    background: var(--bg-section);
+    border: 1px solid rgba(255,255,255,0.05);
+    border-radius: 16px;
+    padding: 28px;
+  }
+  .tracker-card .t-country {
+    font-size: 12px; font-weight: 700; letter-spacing: 2px;
+    text-transform: uppercase; color: var(--text-muted); margin-bottom: 6px;
+  }
+  .tracker-card .t-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 20px; font-weight: 700; margin-bottom: 16px;
+  }
+  .t-row {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 10px 0; border-bottom: 1px solid rgba(255,255,255,0.04);
+  }
+  .t-row:last-child { border: none; }
+  .t-label { font-size: 13px; color: var(--text-muted); }
+  .t-val { font-family: 'Bebas Neue', sans-serif; font-size: 22px; }
+  .t-val.green { color: #2ecc71; }
+  .t-val.orange { color: var(--accent-orange); }
+  .t-val.red { color: var(--accent-red); }
+  .t-val.cyan { color: var(--accent-cyan); }
+
+  .progress-wrap { margin-top: 16px; }
+  .progress-labels {
+    display: flex; justify-content: space-between;
+    font-size: 11px; color: var(--text-dim); margin-bottom: 6px;
+    text-transform: uppercase; letter-spacing: 1px;
+  }
+  .progress-track {
+    height: 8px; background: rgba(255,255,255,0.06);
+    border-radius: 4px; overflow: hidden; position: relative;
+  }
+  .progress-fill {
+    height: 100%; border-radius: 4px;
+  }
+  .progress-fill.g { background: linear-gradient(90deg, #2ecc71, #27ae60); }
+  .progress-fill.o { background: linear-gradient(90deg, #f4845f, #e9c46a); }
+  .progress-fill.r { background: linear-gradient(90deg, #e63946, #f4845f); }
+  .progress-fill.c { background: linear-gradient(90deg, #457b9d, #a8dadc); }
+  .progress-marker {
+    position: absolute; top: -4px; width: 2px; height: 16px;
+    background: var(--text-white); opacity: 0.4;
+  }
+
+  .verdict-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 20px; margin: 48px 0;
+  }
+  .verdict-card {
+    background: var(--bg-section); border-radius: 16px;
+    padding: 28px; border: 1px solid rgba(255,255,255,0.05); text-align: center;
+  }
+  .verdict-icon { font-size: 44px; margin-bottom: 12px; }
+  .verdict-tag {
+    font-size: 11px; font-weight: 700; letter-spacing: 2px;
+    text-transform: uppercase; margin-bottom: 8px;
+  }
+  .verdict-tag.pass { color: #2ecc71; }
+  .verdict-tag.warn { color: var(--accent-gold); }
+  .verdict-tag.fail { color: var(--accent-red); }
+  .verdict-desc { font-size: 14px; color: var(--text-muted); line-height: 1.5; }
+
+  .big-number-row {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 24px; margin: 48px 0; text-align: center;
+  }
+  .big-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 52px; line-height: 1;
+  }
+  .big-label { font-size: 13px; color: var(--text-muted); margin-top: 6px; }
+
+  /* ── POPULATION DECLINE BARS ── */
+  .decline-bar-group {
+    margin: 48px 0;
+  }
+
+  .decline-row {
+    display: grid;
+    grid-template-columns: 130px 1fr;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 10px;
+  }
+
+  .decline-country {
+    font-size: 13px;
+    font-weight: 600;
+    text-align: right;
+  }
+
+  .decline-track {
+    height: 32px;
+    display: flex;
+    position: relative;
+    align-items: center;
+  }
+
+  .decline-2000 {
+    height: 100%;
+    background: rgba(69,123,157,0.5);
+    border-radius: 4px 0 0 4px;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    padding-right: 8px;
+    font-size: 11px;
+    font-weight: 600;
+    color: rgba(255,255,255,0.8);
+  }
+
+  .decline-2050 {
+    height: 100%;
+    background: rgba(230,57,70,0.4);
+    border-radius: 0 4px 4px 0;
+    border-left: 2px solid var(--accent-red);
+    display: flex;
+    align-items: center;
+    padding-left: 8px;
+    font-size: 11px;
+    font-weight: 600;
+    color: rgba(255,255,255,0.6);
+  }
+
+  .decline-pct {
+    position: absolute;
+    right: 0;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 18px;
+    color: var(--accent-red);
+  }
+
+  /* ── MIGRANT PERCENTAGE RING ── */
+  .ring-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 28px;
+    margin: 48px 0;
+  }
+
+  .ring-card {
+    text-align: center;
+    padding: 24px 16px;
+  }
+
+  .ring-svg {
+    width: 120px;
+    height: 120px;
+    margin: 0 auto 16px;
+    transform: rotate(-90deg);
+  }
+
+  .ring-bg {
+    fill: none;
+    stroke: rgba(255,255,255,0.06);
+    stroke-width: 8;
+  }
+  .ring-fill {
+    fill: none;
+    stroke-width: 8;
+    stroke-linecap: round;
+    transition: stroke-dashoffset 1.5s ease-out;
+  }
+
+  .ring-label {
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--text-muted);
+  }
+
+  .ring-pct {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 36px;
+    margin-top: 4px;
+  }
+  .ring-pct.fire { color: var(--accent-red); }
+  .ring-pct.ice { color: var(--accent-cyan); }
+  .ring-pct.gold { color: var(--accent-gold); }
+
+  /* Responsive */
+  @media (max-width: 640px) {
+    .bar-row { grid-template-columns: 100px 1fr 60px; }
+    .decline-row { grid-template-columns: 90px 1fr; }
+    .psr-values { gap: 12px; }
+    .scenario-table { font-size: 12px; }
+    .scenario-table thead th, .scenario-table tbody td { padding: 10px 8px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ════════════════ HERO ════════════════ -->
+<section class="hero">
+  <div class="hero-badge">25 Years Later — How Did Their Predictions Hold Up?</div>
+  <h1>
+    <span class="highlight">REPLACEMENT</span><br>
+    MIGRATION
+  </h1>
+  <p class="hero-sub" style="max-width:700px;">
+    In March 2000, <strong style="color:var(--text-white);">Joseph Chamie</strong> and the <strong style="color:var(--text-white);">United Nations Population Division</strong>
+    published a study that quietly predicted the demographic future of the developed world.<br><br>
+    They modeled exactly how many migrants Western nations would need to avoid population collapse and pension system failure.<br><br>
+    <span style="color:var(--accent-gold);font-weight:600;">It's now 2026. We have 25 years of real data. Here's what happened.</span>
+  </p>
+  <p class="hero-source">
+    <strong>ESA/P/WP.160</strong> · UN Dept. of Economic &amp; Social Affairs · Population Division · 21 March 2000
+  </p>
+  <div class="scroll-hint">
+    <div class="arrow"></div>
+    Scroll
+  </div>
+</section>
+
+<div class="divider"><hr></div>
+
+<!-- ════════════════ THE CRISIS ════════════════ -->
+<section class="section">
+  <div class="section-label">01 — The Crisis</div>
+  <div class="section-title">Populations Are Shrinking</div>
+  <p class="section-desc">
+    Without migration, virtually every European country and Japan face severe population decline by 2050.
+    Some nations lose a quarter or more of their people.
+  </p>
+
+  <div class="stat-grid">
+    <div class="stat-card red">
+      <div class="country">Italy</div>
+      <div class="number">−28%</div>
+      <div class="label">57M → 41M by 2050</div>
+    </div>
+    <div class="stat-card red">
+      <div class="country">Russia</div>
+      <div class="number">−18%</div>
+      <div class="label">147M → 121M by 2050</div>
+    </div>
+    <div class="stat-card red">
+      <div class="country">Japan</div>
+      <div class="number">−17%</div>
+      <div class="label">127M → 105M by 2050</div>
+    </div>
+    <div class="stat-card red">
+      <div class="country">Germany</div>
+      <div class="number">−11%</div>
+      <div class="label">82M → 73M by 2050</div>
+    </div>
+    <div class="stat-card blue">
+      <div class="country">Europe (total)</div>
+      <div class="number">−12%</div>
+      <div class="label">728M → 628M by 2050</div>
+    </div>
+    <div class="stat-card gold">
+      <div class="country">S. Korea</div>
+      <div class="number">−31%</div>
+      <div class="label">Largest % decline studied</div>
+    </div>
+  </div>
+
+  <div class="callout">
+    <div class="callout-number">33 countries</div>
+    <p>are projected to see their populations shrink between 2000 and 2050, with some losing up to a third of their people — including Bulgaria (−34%), Estonia (−34%), and Georgia (−31%).</p>
+  </div>
+</section>
+
+<div class="divider"><hr></div>
+
+<!-- ════════════════ AGEING ════════════════ -->
+<section class="section">
+  <div class="section-label">02 — The Ageing Tsunami</div>
+  <div class="section-title">The Support Ratio Is Collapsing</div>
+  <p class="section-desc">
+    The Potential Support Ratio (PSR) — workers aged 15–64 per retiree aged 65+ — is plummeting. Current pension systems were designed for a PSR of 4–5. By 2050, most nations hit ~2.
+  </p>
+
+  <div class="psr-grid">
+    <div class="psr-card">
+      <div class="psr-country">Italy</div>
+      <div class="psr-visual">
+        <div class="person-icon active"></div>
+        <div class="person-icon active"></div>
+        <div class="person-icon active"></div>
+        <div class="person-icon active"></div>
+        <div class="person-icon elderly"></div>
+      </div>
+      <div class="psr-values">
+        <div class="psr-val"><div class="yr">1995</div><div class="ratio good">4.1</div></div>
+        <div class="psr-arrow">→</div>
+        <div class="psr-val"><div class="yr">2050</div><div class="ratio bad">1.5</div></div>
+      </div>
+    </div>
+
+    <div class="psr-card">
+      <div class="psr-country">Japan</div>
+      <div class="psr-visual">
+        <div class="person-icon active"></div>
+        <div class="person-icon active"></div>
+        <div class="person-icon active"></div>
+        <div class="person-icon active"></div>
+        <div class="person-icon active"></div>
+        <div class="person-icon elderly"></div>
+      </div>
+      <div class="psr-values">
+        <div class="psr-val"><div class="yr">1995</div><div class="ratio good">4.8</div></div>
+        <div class="psr-arrow">→</div>
+        <div class="psr-val"><div class="yr">2050</div><div class="ratio bad">1.7</div></div>
+      </div>
+    </div>
+
+    <div class="psr-card">
+      <div class="psr-country">Germany</div>
+      <div class="psr-visual">
+        <div class="person-icon active"></div>
+        <div class="person-icon active"></div>
+        <div class="person-icon active"></div>
+        <div class="person-icon active"></div>
+        <div class="person-icon elderly"></div>
+      </div>
+      <div class="psr-values">
+        <div class="psr-val"><div class="yr">1995</div><div class="ratio good">4.4</div></div>
+        <div class="psr-arrow">→</div>
+        <div class="psr-val"><div class="yr">2050</div><div class="ratio bad">1.8</div></div>
+      </div>
+    </div>
+
+    <div class="psr-card">
+      <div class="psr-country">S. Korea</div>
+      <div class="psr-visual">
+        <div class="person-icon active"></div>
+        <div class="person-icon active"></div>
+        <div class="person-icon active"></div>
+        <div class="person-icon active"></div>
+        <div class="person-icon active"></div>
+        <div class="person-icon active"></div>
+        <div class="person-icon active"></div>
+        <div class="person-icon active"></div>
+        <div class="person-icon active"></div>
+        <div class="person-icon active"></div>
+        <div class="person-icon active"></div>
+        <div class="person-icon active"></div>
+        <div class="person-icon elderly"></div>
+      </div>
+      <div class="psr-values">
+        <div class="psr-val"><div class="yr">1995</div><div class="ratio good">12.6</div></div>
+        <div class="psr-arrow">→</div>
+        <div class="psr-val"><div class="yr">2050</div><div class="ratio bad">2.4</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="callout">
+    <div class="callout-number">2.5×</div>
+    <p>The cost to support one retiree (65+) is roughly 2.5 times greater than the cost to support one young person (under 20), factoring in pensions, healthcare, and public services. The collapsing PSR makes this increasingly unsustainable.</p>
+  </div>
+</section>
+
+<div class="divider"><hr></div>
+
+<!-- ════════════════ FIVE SCENARIOS ════════════════ -->
+<section class="section">
+  <div class="section-label">03 — The Migration Scenarios</div>
+  <div class="section-title">How Many Migrants Would It Take?</div>
+  <p class="section-desc">
+    The UN modeled five scenarios — from zero migration to maintaining the current support ratio.
+    The numbers escalate from manageable to staggering.
+  </p>
+
+  <table class="scenario-table">
+    <thead>
+      <tr>
+        <th>Country</th>
+        <th>Scenario I<br><span style="color:var(--text-dim);font-weight:400;letter-spacing:0">Medium</span></th>
+        <th>Scenario III<br><span style="color:var(--text-dim);font-weight:400;letter-spacing:0">Keep Pop.</span></th>
+        <th>Scenario IV<br><span style="color:var(--text-dim);font-weight:400;letter-spacing:0">Keep Workers</span></th>
+        <th>Scenario V<br><span style="color:var(--text-dim);font-weight:400;letter-spacing:0">Keep PSR</span></th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>France</td>
+        <td>325K</td>
+        <td>1.5M</td>
+        <td>5.5M</td>
+        <td class="highlight-cell">89.6M</td>
+      </tr>
+      <tr>
+        <td>Germany</td>
+        <td>10.2M</td>
+        <td>17.2M</td>
+        <td>24.3M</td>
+        <td class="highlight-cell">181.5M</td>
+      </tr>
+      <tr>
+        <td>Italy</td>
+        <td>310K</td>
+        <td>12.6M</td>
+        <td>18.6M</td>
+        <td class="highlight-cell">113.4M</td>
+      </tr>
+      <tr>
+        <td>Japan</td>
+        <td>0</td>
+        <td>17.1M</td>
+        <td>32.3M</td>
+        <td class="highlight-cell">523.5M</td>
+      </tr>
+      <tr>
+        <td>S. Korea</td>
+        <td>−350K</td>
+        <td>1.5M</td>
+        <td>6.4M</td>
+        <td class="highlight-cell">5,128M</td>
+      </tr>
+      <tr>
+        <td>Russia</td>
+        <td>5.4M</td>
+        <td>24.9M</td>
+        <td>35.8M</td>
+        <td class="highlight-cell">253.4M</td>
+      </tr>
+      <tr>
+        <td>UK</td>
+        <td>1.0M</td>
+        <td>2.6M</td>
+        <td>6.2M</td>
+        <td class="highlight-cell">59.7M</td>
+      </tr>
+      <tr>
+        <td>USA</td>
+        <td>38.0M</td>
+        <td>6.4M</td>
+        <td>18.0M</td>
+        <td class="highlight-cell">592.6M</td>
+      </tr>
+      <tr>
+        <td style="color:var(--accent-gold);">Europe</td>
+        <td>18.8M</td>
+        <td>95.9M</td>
+        <td>161.3M</td>
+        <td class="highlight-cell">1,357M</td>
+      </tr>
+      <tr>
+        <td style="color:var(--accent-gold);">EU</td>
+        <td>13.5M</td>
+        <td>47.5M</td>
+        <td>79.4M</td>
+        <td class="highlight-cell">674M</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <p style="font-size:12px;color:var(--text-dim);text-align:center;margin-top:-24px;">
+    All figures: total net migrants 2000–2050 (thousands). Scenario V numbers in red are needed to maintain 1995 PSR levels.
+  </p>
+
+  <div class="callout" style="margin-top:48px;">
+    <div class="callout-number">523 million</div>
+    <p>To maintain its 1995 support ratio through migration alone, Japan would need 523 million migrants by 2050 — over 4× its current population. The study calls such levels "extremely unlikely."</p>
+  </div>
+</section>
+
+<div class="divider"><hr></div>
+
+<!-- ════════════════ WHAT IT MEANS ════════════════ -->
+<section class="section">
+  <div class="section-label">04 — Population Composition</div>
+  <div class="section-title">Who Would the Population Be?</div>
+  <p class="section-desc">
+    Under Scenario IV (maintaining workers), post-1995 migrants and their descendants would form a massive share of the 2050 population.
+  </p>
+
+  <div class="ring-grid">
+    <div class="ring-card">
+      <svg class="ring-svg" viewBox="0 0 120 120">
+        <circle class="ring-bg" cx="60" cy="60" r="52"/>
+        <circle class="ring-fill" cx="60" cy="60" r="52" stroke="#e63946"
+          stroke-dasharray="326.7" stroke-dashoffset="209"/>
+      </svg>
+      <div class="ring-label">Italy</div>
+      <div class="ring-pct fire">39%</div>
+    </div>
+    <div class="ring-card">
+      <svg class="ring-svg" viewBox="0 0 120 120">
+        <circle class="ring-bg" cx="60" cy="60" r="52"/>
+        <circle class="ring-fill" cx="60" cy="60" r="52" stroke="#f4845f"
+          stroke-dasharray="326.7" stroke-dashoffset="209.1"/>
+      </svg>
+      <div class="ring-label">Germany</div>
+      <div class="ring-pct fire">36%</div>
+    </div>
+    <div class="ring-card">
+      <svg class="ring-svg" viewBox="0 0 120 120">
+        <circle class="ring-bg" cx="60" cy="60" r="52"/>
+        <circle class="ring-fill" cx="60" cy="60" r="52" stroke="#a8dadc"
+          stroke-dasharray="326.7" stroke-dashoffset="283.4"/>
+      </svg>
+      <div class="ring-label">France</div>
+      <div class="ring-pct ice">12%</div>
+    </div>
+    <div class="ring-card">
+      <svg class="ring-svg" viewBox="0 0 120 120">
+        <circle class="ring-bg" cx="60" cy="60" r="52"/>
+        <circle class="ring-fill" cx="60" cy="60" r="52" stroke="#a8dadc"
+          stroke-dasharray="326.7" stroke-dashoffset="300.6"/>
+      </svg>
+      <div class="ring-label">USA</div>
+      <div class="ring-pct ice">8%</div>
+    </div>
+    <div class="ring-card">
+      <svg class="ring-svg" viewBox="0 0 120 120">
+        <circle class="ring-bg" cx="60" cy="60" r="52"/>
+        <circle class="ring-fill" cx="60" cy="60" r="52" stroke="#e9c46a"
+          stroke-dasharray="326.7" stroke-dashoffset="232.3"/>
+      </svg>
+      <div class="ring-label">EU</div>
+      <div class="ring-pct gold">26%</div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"><hr></div>
+
+<!-- ════════════════ KEY FINDINGS ════════════════ -->
+<section class="section">
+  <div class="section-label">05 — Key Findings</div>
+  <div class="section-title">What the Study Concluded</div>
+
+  <div class="timeline">
+    <div class="timeline-item">
+      <div class="year">Finding 01</div>
+      <div class="event">All eight countries and both regions will see population decline in the first half of the 21st century without immigration. Some face declines of 25–33%.</div>
+    </div>
+    <div class="timeline-item">
+      <div class="year">Finding 02</div>
+      <div class="event">For France, UK, USA, and EU — migration needed to offset population decline is <strong>comparable to recent past levels</strong>. For Italy, Japan, Korea, and Europe — levels far exceed historical experience.</div>
+    </div>
+    <div class="timeline-item">
+      <div class="year">Finding 03</div>
+      <div class="event">Migration needed to prevent ageing (maintain PSR) is <strong>orders of magnitude larger</strong> than any migration in recorded history. It would result in 59–99% of the 2050 population being post-1995 migrants and descendants.</div>
+    </div>
+    <div class="timeline-item">
+      <div class="year">Finding 04</div>
+      <div class="event">An alternative to mass migration: <strong>raise the retirement age to ~75</strong>. In most countries, the working-age upper limit would need to increase to roughly 75 years to maintain current PSRs.</div>
+    </div>
+    <div class="timeline-item">
+      <div class="year">Finding 05</div>
+      <div class="event">Even a sudden, sharp increase in fertility would <strong>not substantially alter</strong> the support ratio in the short to medium term. The demographic momentum is locked in.</div>
+    </div>
+    <div class="timeline-item">
+      <div class="year">Finding 06</div>
+      <div class="event">The favourable age structures of the late 20th century were <strong>not permanent — they were transitional</strong>. The era of cheap pension systems is ending.</div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"><hr></div>
+
+<div class="divider"><hr></div>
+
+<!-- ════════════════ 2026 REALITY CHECK ════════════════ -->
+<section class="reality-header">
+  <div class="reality-year">2026</div>
+  <div class="section-label">06 — Reality Check</div>
+  <div class="section-title">Where Are We Now? 25 Years Later.</div>
+  <p class="section-desc">
+    The UN published these projections in 2000. A quarter-century of actual migration data is in.
+    How does reality compare to what the report said was needed?
+  </p>
+</section>
+
+<section class="section" style="padding-top:0;">
+
+  <!-- BIG PICTURE NUMBERS -->
+  <div class="big-number-row">
+    <div class="big-number-item">
+      <div class="big-num" style="color:var(--accent-gold);">~25M</div>
+      <div class="big-label">Estimated net migration to EU<br>2000–2024</div>
+    </div>
+    <div class="big-number-item">
+      <div class="big-num" style="color:var(--accent-cyan);">47.5M</div>
+      <div class="big-label">Scenario III target for EU<br>(maintain population, 2000–2050)</div>
+    </div>
+    <div class="big-number-item">
+      <div class="big-num" style="color:var(--accent-red);">450M</div>
+      <div class="big-label">EU population, Jan 2025<br>Still growing — <em>only</em> due to migration</div>
+    </div>
+  </div>
+
+  <div class="callout" style="border-left-color:var(--accent-gold);">
+    <div class="callout-number" style="background:var(--gradient-gold);-webkit-background-clip:text;-webkit-text-fill-color:transparent;">Since 2012</div>
+    <p>the EU has recorded more deaths than births every single year. The entire population growth of the EU since then is <strong>exclusively due to net migration</strong>. In 2024, the EU had −1.3 million natural change but +2.3 million net migration, producing a net gain of ~1 million.</p>
+  </div>
+
+  <!-- COUNTRY-BY-COUNTRY TRACKER -->
+  <div style="margin-top:64px;">
+    <div class="section-label" style="color:var(--accent-gold);">Country Scorecards</div>
+    <div class="section-title" style="font-size:28px;">Tracking Against the UN Scenarios</div>
+    <p class="section-desc">Comparing ~25 years of actual migration against the 50-year targets the UN modeled. We're roughly at halftime.</p>
+  </div>
+
+  <div class="tracker-grid">
+
+    <!-- GERMANY -->
+    <div class="tracker-card">
+      <div class="t-country">Germany</div>
+      <div class="t-title">Exceeding Scenario III</div>
+      <div class="t-row">
+        <span class="t-label">Scenario III target (50yr)</span>
+        <span class="t-val" style="color:var(--text-muted);">17.2M</span>
+      </div>
+      <div class="t-row">
+        <span class="t-label">Est. actual net migration 2000–2024</span>
+        <span class="t-val cyan">~12.5M</span>
+      </div>
+      <div class="t-row">
+        <span class="t-label">2024 population</span>
+        <span class="t-val green">83.6M</span>
+      </div>
+      <div class="t-row">
+        <span class="t-label">30% have migration background</span>
+        <span class="t-val orange">25.2M people</span>
+      </div>
+      <div class="progress-wrap">
+        <div class="progress-labels"><span>0%</span><span>Halftime target</span><span>100%</span></div>
+        <div class="progress-track">
+          <div class="progress-fill c" style="width:73%;"></div>
+          <div class="progress-marker" style="left:50%;"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- USA -->
+    <div class="tracker-card">
+      <div class="t-country">United States</div>
+      <div class="t-title">Exceeding All Scenarios</div>
+      <div class="t-row">
+        <span class="t-label">Scenario I target (50yr)</span>
+        <span class="t-val" style="color:var(--text-muted);">38M</span>
+      </div>
+      <div class="t-row">
+        <span class="t-label">Est. actual net migration 2000–2024</span>
+        <span class="t-val cyan">~27M</span>
+      </div>
+      <div class="t-row">
+        <span class="t-label">Foreign-born population (Jan 2025)</span>
+        <span class="t-val green">53.3M (15.8%)</span>
+      </div>
+      <div class="t-row">
+        <span class="t-label">2025 policy reversal</span>
+        <span class="t-val red">Net negative</span>
+      </div>
+      <div class="progress-wrap">
+        <div class="progress-labels"><span>0%</span><span>Halftime</span><span>100%</span></div>
+        <div class="progress-track">
+          <div class="progress-fill g" style="width:71%;"></div>
+          <div class="progress-marker" style="left:50%;"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ITALY -->
+    <div class="tracker-card">
+      <div class="t-country">Italy</div>
+      <div class="t-title">Population Still Declining</div>
+      <div class="t-row">
+        <span class="t-label">Scenario III target (50yr)</span>
+        <span class="t-val" style="color:var(--text-muted);">12.6M</span>
+      </div>
+      <div class="t-row">
+        <span class="t-label">Est. actual net migration 2000–2024</span>
+        <span class="t-val orange">~5.5M</span>
+      </div>
+      <div class="t-row">
+        <span class="t-label">Foreign residents (2024)</span>
+        <span class="t-val orange">5.3M (8.9%)</span>
+      </div>
+      <div class="t-row">
+        <span class="t-label">Population (2025)</span>
+        <span class="t-val red">58.9M (declining)</span>
+      </div>
+      <div class="progress-wrap">
+        <div class="progress-labels"><span>0%</span><span>Halftime</span><span>100%</span></div>
+        <div class="progress-track">
+          <div class="progress-fill o" style="width:44%;"></div>
+          <div class="progress-marker" style="left:50%;"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- JAPAN -->
+    <div class="tracker-card">
+      <div class="t-country">Japan</div>
+      <div class="t-title">Far Behind — Crisis Deepening</div>
+      <div class="t-row">
+        <span class="t-label">Scenario III target (50yr)</span>
+        <span class="t-val" style="color:var(--text-muted);">17.1M</span>
+      </div>
+      <div class="t-row">
+        <span class="t-label">Foreign residents (Jun 2024)</span>
+        <span class="t-val red">3.6M total stock</span>
+      </div>
+      <div class="t-row">
+        <span class="t-label">Population (Apr 2025)</span>
+        <span class="t-val red">123.4M (−5M since peak)</span>
+      </div>
+      <div class="t-row">
+        <span class="t-label">2024 TFR</span>
+        <span class="t-val red">1.15 (record low)</span>
+      </div>
+      <div class="progress-wrap">
+        <div class="progress-labels"><span>0%</span><span>Halftime</span><span>100%</span></div>
+        <div class="progress-track">
+          <div class="progress-fill r" style="width:12%;"></div>
+          <div class="progress-marker" style="left:50%;"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- EU -->
+    <div class="tracker-card">
+      <div class="t-country">European Union</div>
+      <div class="t-title">Migration Keeping It Afloat</div>
+      <div class="t-row">
+        <span class="t-label">Scenario III target (50yr)</span>
+        <span class="t-val" style="color:var(--text-muted);">47.5M</span>
+      </div>
+      <div class="t-row">
+        <span class="t-label">Est. net migration 2000–2024</span>
+        <span class="t-val cyan">~25M</span>
+      </div>
+      <div class="t-row">
+        <span class="t-label">Population (Jan 2025)</span>
+        <span class="t-val green">450.4M</span>
+      </div>
+      <div class="t-row">
+        <span class="t-label">Deaths > Births since</span>
+        <span class="t-val red">2012 (13 yrs straight)</span>
+      </div>
+      <div class="progress-wrap">
+        <div class="progress-labels"><span>0%</span><span>Halftime</span><span>100%</span></div>
+        <div class="progress-track">
+          <div class="progress-fill c" style="width:53%;"></div>
+          <div class="progress-marker" style="left:50%;"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- RUSSIA -->
+    <div class="tracker-card">
+      <div class="t-country">Russia</div>
+      <div class="t-title">War Accelerated the Crisis</div>
+      <div class="t-row">
+        <span class="t-label">Scenario III target (50yr)</span>
+        <span class="t-val" style="color:var(--text-muted);">24.9M</span>
+      </div>
+      <div class="t-row">
+        <span class="t-label">Population (2025 est.)</span>
+        <span class="t-val red">~144M</span>
+      </div>
+      <div class="t-row">
+        <span class="t-label">Population loss since 2020</span>
+        <span class="t-val red">~3M+ (war + COVID)</span>
+      </div>
+      <div class="t-row">
+        <span class="t-label">Emigration post-2022 invasion</span>
+        <span class="t-val red">500K–1M fled</span>
+      </div>
+      <div class="progress-wrap">
+        <div class="progress-labels"><span>0%</span><span>Halftime</span><span>100%</span></div>
+        <div class="progress-track">
+          <div class="progress-fill r" style="width:25%;"></div>
+          <div class="progress-marker" style="left:50%;"></div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- FERTILITY: WORSE THAN PROJECTED -->
+  <div style="margin-top:64px;">
+    <div class="section-label" style="color:var(--accent-red);">The Bigger Problem</div>
+    <div class="section-title" style="font-size:28px;">Fertility Fell <em>Further</em> Than Anyone Expected</div>
+    <p class="section-desc">The UN's 2000 report assumed fertility would recover toward 1.7–1.9. Instead, it collapsed to record lows.</p>
+  </div>
+
+  <div class="stat-grid">
+    <div class="stat-card red">
+      <div class="country">S. Korea</div>
+      <div class="number">0.72</div>
+      <div class="label">TFR 2023 — lowest on Earth<br>UN assumed recovery to 1.7+</div>
+    </div>
+    <div class="stat-card red">
+      <div class="country">Japan</div>
+      <div class="number">1.15</div>
+      <div class="label">TFR 2024 — record low<br>UN assumed recovery to 1.7</div>
+    </div>
+    <div class="stat-card red">
+      <div class="country">Italy</div>
+      <div class="number">1.20</div>
+      <div class="label">TFR 2024 — record low<br>UN assumed recovery to 1.7</div>
+    </div>
+    <div class="stat-card red">
+      <div class="country">Germany</div>
+      <div class="number">1.35</div>
+      <div class="label">TFR 2024 — still falling<br>UN assumed recovery to 1.7</div>
+    </div>
+    <div class="stat-card gold">
+      <div class="country">USA</div>
+      <div class="number">1.62</div>
+      <div class="label">TFR 2023 — below replacement<br>Closest to UN projection of 1.9</div>
+    </div>
+    <div class="stat-card blue">
+      <div class="country">Replacement level</div>
+      <div class="number">2.1</div>
+      <div class="label">No country in this study<br>is anywhere near this</div>
+    </div>
+  </div>
+
+  <div class="callout">
+    <div class="callout-number">Worse than the worst case</div>
+    <p>The UN's 2000 model assumed fertility would <strong>bounce back toward 1.7</strong> by 2020. Instead, almost every nation studied hit new record lows. South Korea's TFR of 0.72 is so far below any scenario the report modeled that the migration numbers needed to compensate would be even more astronomical than the already-staggering Scenario V projections.</p>
+  </div>
+
+  <!-- VERDICTS -->
+  <div style="margin-top:64px;">
+    <div class="section-label" style="color:var(--accent-gold);">The Verdict</div>
+    <div class="section-title" style="font-size:28px;">25-Year Report Card</div>
+  </div>
+
+  <div class="verdict-grid">
+    <div class="verdict-card">
+      <div class="verdict-icon">&#x2705;</div>
+      <div class="verdict-tag pass">Happening</div>
+      <div class="verdict-desc"><strong>EU population maintained</strong> — net migration of ~1–2.5M/yr is keeping the EU above 450M. This aligns with Scenario III.</div>
+    </div>
+    <div class="verdict-card">
+      <div class="verdict-icon">&#x2705;</div>
+      <div class="verdict-tag pass">Exceeded</div>
+      <div class="verdict-desc"><strong>US migration surged past projections</strong> — 53.3M foreign-born by Jan 2025. 11M+ arrivals in 2020–2025 alone. Now sharply reversing under Trump.</div>
+    </div>
+    <div class="verdict-card">
+      <div class="verdict-icon">&#x26A0;&#xFE0F;</div>
+      <div class="verdict-tag warn">Partially</div>
+      <div class="verdict-desc"><strong>Germany absorbing large flows</strong> — 12.5M net since 2000, 30% have migration background. Approaching Scenario III/IV levels but political backlash is mounting (AfD).</div>
+    </div>
+    <div class="verdict-card">
+      <div class="verdict-icon">&#x274C;</div>
+      <div class="verdict-tag fail">Failing</div>
+      <div class="verdict-desc"><strong>Japan still resisting</strong> — only 3.6M foreign residents. Population already down 5M from peak. Fertility at record low 1.15. The crisis the report warned of is arriving.</div>
+    </div>
+    <div class="verdict-card">
+      <div class="verdict-icon">&#x274C;</div>
+      <div class="verdict-tag fail">Failing</div>
+      <div class="verdict-desc"><strong>Support ratios collapsing anyway</strong> — even with mass migration, no country is on track to maintain 1995 PSR levels. Scenario V remains impossible everywhere.</div>
+    </div>
+    <div class="verdict-card">
+      <div class="verdict-icon">&#x1F4A5;</div>
+      <div class="verdict-tag fail">Accelerating</div>
+      <div class="verdict-desc"><strong>Political backlash erupting</strong> — the migration levels needed are generating fierce opposition across every democracy studied. The report didn't model politics.</div>
+    </div>
+  </div>
+
+  <div class="callout" style="border-left-color:var(--accent-gold);background:linear-gradient(135deg, rgba(233,196,106,0.08), rgba(244,132,95,0.05));">
+    <div class="callout-number" style="background:var(--gradient-gold);-webkit-background-clip:text;-webkit-text-fill-color:transparent;">The Bottom Line</div>
+    <p>Twenty-five years after this report, reality has confirmed the UN's fundamental diagnosis: below-replacement fertility is reshaping the developed world. Mass immigration has indeed become the <strong>de facto population policy</strong> of Western nations — even without it being explicitly adopted. But the scale needed to prevent ageing (Scenario V) remains politically and logistically impossible. The question is no longer <em>whether</em> these societies will age — it's whether they can adapt fast enough.</p>
+  </div>
+
+</section>
+
+<div class="divider"><hr></div>
+
+<!-- ════════════════ QUOTE ════════════════ -->
+<section class="big-quote">
+  <blockquote>
+    The populations of most developed countries are projected to become <span class="em">smaller and older</span> as a result of below-replacement fertility and increased longevity. These demographic changes will have <span class="em">profound and far-reaching consequences.</span>
+  </blockquote>
+  <cite>— UN Population Division, Department of Economic &amp; Social Affairs, 2000</cite>
+</section>
+
+<footer>
+  <p>Data from: <a href="https://www.un.org/en/development/desa/population/" target="_blank">UN Population Division</a> — Replacement Migration: Is it A Solution to Declining and Ageing Populations? (ESA/P/WP.160, March 2000)</p>
+  <p style="margin-top:8px;">Infographic visualization — not an official UN publication</p>
+</footer>
+
+</body>
+</html>
